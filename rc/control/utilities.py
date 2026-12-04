@@ -182,7 +182,7 @@ def table_range(fhiclstring, tablename, startingloc=0):
 
     res = re.search(r"^%s\s*:\s*{" % tablename, fhiclstring[loc:])
     if not res:
-        (offset_start, offset_end) = table_range(fhiclstring[loc + 1 :], tablename)
+        offset_start, offset_end = table_range(fhiclstring[loc + 1 :], tablename)
         if (offset_start, offset_end) != (-1, -1):
             return (loc + 1 + offset_start, loc + 1 + offset_end)
         else:
@@ -277,7 +277,7 @@ def enclosing_table_range(fhiclstring, searchstring, startingloc=0):
 # destinations block is currently being filled during bookkeeping.
 def enclosing_table_name(fhiclstring, searchstring, startingloc=0):
 
-    (open_brace_loc, close_brace_loc_will_be_ignored) = enclosing_table_range(
+    open_brace_loc, close_brace_loc_will_be_ignored = enclosing_table_range(
         fhiclstring, searchstring, startingloc
     )
 
@@ -1156,7 +1156,7 @@ def main():
         with open(filename) as inf:
             inf_contents = inf.read()
 
-            (table_start, table_end) = table_range(inf_contents, "art")
+            table_start, table_end = table_range(inf_contents, "art")
             print("Contents of table: ")
             print(inf_contents[table_start:table_end])
 

@@ -495,18 +495,18 @@ def bookkeeping_for_fhicl_documents_artdaq_v3_base(self):
         # brace: destination_labels must precede destinations in its block.
         blocks = []
         searchstart = 0
-        (table_start, table_end) = table_range(fhicl, "destinations")
+        table_start, table_end = table_range(fhicl, "destinations")
         while table_start != -1 and table_end != -1:
             if enclosing_table_name(fhicl, "destinations", searchstart) != "message":
                 labels = None
-                (block_start, block_end) = enclosing_table_range(
+                block_start, block_end = enclosing_table_range(
                     fhicl, "destinations", searchstart
                 )
                 if block_start != -1:
                     labels = parse_destination_labels(fhicl[block_start:block_end])
                 blocks.append(labels)
             searchstart = table_end
-            (table_start, table_end) = table_range(fhicl, "destinations", searchstart)
+            table_start, table_end = table_range(fhicl, "destinations", searchstart)
         return blocks
 
     _explicit_senders = set()  # senders with at least one labeled output module
@@ -903,7 +903,7 @@ def bookkeeping_for_fhicl_documents_artdaq_v3_base(self):
         # table placeholder so that bookkeeping can fill in the correct
         # upstream connections.
         if "BoardReader" not in procinfo.name:
-            (sources_start, _) = table_range(procinfo.fhicl_used, "sources")
+            sources_start, _ = table_range(procinfo.fhicl_used, "sources")
             if sources_start == -1:
                 raise Exception(
                     make_paragraph(
@@ -917,7 +917,7 @@ def bookkeeping_for_fhicl_documents_artdaq_v3_base(self):
         # BoardReader processes must have a 'destinations' table placeholder
         # so that bookkeeping can fill in the EventBuilders to send data to.
         if "BoardReader" in procinfo.name:
-            (destinations_start, _) = table_range(procinfo.fhicl_used, "destinations")
+            destinations_start, _ = table_range(procinfo.fhicl_used, "destinations")
             if destinations_start == -1:
                 raise Exception(
                     make_paragraph(
@@ -938,7 +938,7 @@ def bookkeeping_for_fhicl_documents_artdaq_v3_base(self):
 
         for tablename in ["sources", "destinations"]:
 
-            (table_start, table_end) = table_range(
+            table_start, table_end = table_range(
                 self.procinfos[i_proc].fhicl_used, tablename
             )
 
@@ -948,7 +948,7 @@ def bookkeeping_for_fhicl_documents_artdaq_v3_base(self):
                 # Preferred: an explicit "inter_subsystem_transfer: true|false"
                 # key inside the output module block that holds this
                 # sources/destinations table. Any output module name works.
-                (block_start, block_end) = enclosing_table_range(
+                block_start, block_end = enclosing_table_range(
                     procinfo.fhicl_used, table_name, table_searchstart
                 )
                 if block_start != -1:
@@ -1002,7 +1002,7 @@ def bookkeeping_for_fhicl_documents_artdaq_v3_base(self):
                         # read its destination_labels (if any).  Use searchstart
                         # (before the destinations keyword) so enclosing_table_range
                         # can see the opening brace of the output module.
-                        (block_start, block_end) = enclosing_table_range(
+                        block_start, block_end = enclosing_table_range(
                             self.procinfos[i_proc].fhicl_used, tablename, searchstart
                         )
                         if block_start != -1:
@@ -1027,7 +1027,7 @@ def bookkeeping_for_fhicl_documents_artdaq_v3_base(self):
                     )
 
                 searchstart = table_end
-                (table_start, table_end) = table_range(
+                table_start, table_end = table_range(
                     self.procinfos[i_proc].fhicl_used, tablename, searchstart
                 )
 
@@ -1606,7 +1606,7 @@ def bookkeeping_for_fhicl_documents_artdaq_v3_base(self):
 
         last_start = 0
         for i_res in res:
-            (begin, end) = enclosing_table_range(
+            begin, end = enclosing_table_range(
                 proc1.fhicl_used, i_res.group(), last_start
             )
             last_start = i_res.start() + len(i_res.group())
