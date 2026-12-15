@@ -67,7 +67,6 @@ from sys import exc_info
 from traceback import extract_stack, extract_tb
 from os import path
 
-
 exc_string_encoding = "windows-1251"
 
 

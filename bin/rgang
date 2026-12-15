@@ -204,8 +204,7 @@ OPTSPEC = {
     },
     "rcpto": {
         "desc": "change the default timeout value %s (float seconds)\n\
-                       for the copy"
-        % DFLT_RCPTO,
+                       for the copy" % DFLT_RCPTO,
         "arg": 1,
         "init": DFLT_RCPTO,
     },
@@ -222,16 +221,14 @@ OPTSPEC = {
     },
     "path": {
         "desc": "prepend to path when rsh rgang (i.e. nodes>nway)\n\
-                       (dflt:%s)"
-        % (DFLT_PATH,),
+                       (dflt:%s)" % (DFLT_PATH,),
         "arg": 1,
         "init": DFLT_PATH,
     },
     # check out: rgang --path=/tmp --nway=1 'fnapcf.fnal.gov{,,}' 'printenv PATH'
     "app": {
         "desc": 'change application name from default "%s" (use when\n\
-                       call from script)'
-        % (APP,),
+                       call from script)' % (APP,),
         "arg": 1,
         "init": APP,
     },
@@ -240,29 +237,19 @@ OPTSPEC = {
         "arg": 1,
     },
     "list": {"desc": "list farmlets (their contents)"},
-    "ditto": {
-        "desc": 'Attempt to detect when output is same as previous (using\n\
-                       crc32) and print "ditto"'
-    },
+    "ditto": {"desc": 'Attempt to detect when output is same as previous (using\n\
+                       crc32) and print "ditto"'},
     "combine": {"desc": "spawn commands with stderr dupped onto stdout"},
-    "do-local": {
-        "desc": "INTERNAL option - tells rgang to do 1st node in current\n\
-                       (local) environment; do not rsh"
-    },
+    "do-local": {"desc": "INTERNAL option - tells rgang to do 1st node in current\n\
+                       (local) environment; do not rsh"},
     "pty": {"desc": "use pseudo term -- good for when ssh wants passwd"},
     "verbose": {"desc": "verbose (including a bit more with -h)", "alias": ["v"]},
-    "pyret": {
-        "desc": "don't output to stdout/err (used when rgang is imported\n\
-                       in other .py scripts)"
-    },
-    "pyprint": {
-        "desc": "implies pyret but *final* result is printed (this option\n\
-                       negated by pypickle)"
-    },
-    "input-to-all-branches": {
-        "desc": "send input to all branches, not just currently\n\
-                          processed"
-    },
+    "pyret": {"desc": "don't output to stdout/err (used when rgang is imported\n\
+                       in other .py scripts)"},
+    "pyprint": {"desc": "implies pyret but *final* result is printed (this option\n\
+                       negated by pypickle)"},
+    "input-to-all-branches": {"desc": "send input to all branches, not just currently\n\
+                          processed"},
     "adjust-copy-args": {"desc": 'INTERNAL - applicable for "-c" (copy-mode)'},
 }
 
@@ -312,14 +299,11 @@ def getopts(optspec, argv, usage_in, usage_v_in, app, version=""):
         else:
             opt[op] = optspec[op]["init"]
     # add to usage
-    usage_out = (
-        "\n\
+    usage_out = "\n\
 Note: all options can be specified via environment variables of the form\n\
       %s_<OPTION> where option is all uppercase\n\
       OR in a single %s_OPTS env.var.\n\
-Options:\n"
-        % (env_app, env_app)
-    )
+Options:\n" % (env_app, env_app)
     if PY3_:
         xx = sorted(optspec.keys())
     else:
@@ -1353,11 +1337,8 @@ def header(machine, args, idx):
         else:
             sys.stdout.write("%s= " % (machine,))
     elif g_opt["n"] == "2" or g_opt["n"] == "3":
-        sys.stdout.write(
-            "\n\
-- - - - - - - - - - - - - - %s - - - - - - - - - - - - - -\n"
-            % (machine,)
-        )
+        sys.stdout.write("\n\
+- - - - - - - - - - - - - - %s - - - - - - - - - - - - - -\n" % (machine,))
     if g_opt["c"] and g_opt["n"] == "3":
         sp_args = args[:-1] + ["%s:%s" % (machine, args[-1])]
         sys.stdout.write("%s %s\n" % (g_opt["rcp"], " ".join(sp_args)))
